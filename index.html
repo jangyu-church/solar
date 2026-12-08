@@ -450,7 +450,7 @@ input.filled{border-color:var(--ok-solid);box-shadow:0 0 0 3px var(--ok-bg)}
         <li><b>저장</b> · 구글 시트(Apps Script)에 날짜별로 한 줄씩 쌓입니다. PIN으로 잠겨 있고, 휴대폰과 사무실 컴퓨터가 같은 기록을 봅니다.</li>
         <li><b>판정</b> · 같은 날 교회 메인 발전소와 비교한 비율, 두 인버터의 균형, 화면의 오류 문구로 정상·주의·점검을 가늠합니다. 계산은 앱 안에서 합니다.</li>
       </ol>
-      <p class="small muted" id="verLine">버전 2.0 · 2026-12-08</p>
+      <p class="small muted" id="verLine">버전 2.1 · 2026-12-08</p>
     </div>
   </section>
 
@@ -561,6 +561,12 @@ async function syncAll(){
 }
 
 /* ---------- 계산 ---------- */
+/* 햇빛이 약해 기다리는 상태 표시(고장 아님): WAIT, Standby, DC-L UV(직류 저전압), PV Low 등 */
+var LOWLIGHT_RE=/(^|[^A-Z])(WAIT(ING)?|STAND-?BY|SLEEP(ING)?|DC-?L(OW)?|UV|PV[\s-]*LOW|LOW[\s-]*(PV|DC|VOLT(AGE)?)|NO[\s-]*(PV|SUN))([^A-Z]|$)|대기|저전압|일사\s*부족/i;
+function isLowLight(t){
+  var parts=String(t||'').split('/').map(function(x){return x.replace(/^\s*인버터\s*\d\s*:\s*/,'').trim()}).filter(Boolean);
+  return parts.length>0&&parts.every(function(x){return !/AC|GRID|계통|FAULT|ERR|ALARM|고장|오류/i.test(x)&&LOWLIGHT_RE.test(x)});
+}
 function derive(e,cfg){
   var c1=cfg.cap1>0?cfg.cap1:2.635,c2=cfg.cap2>0?cfg.cap2:2.635;
   var both=isNum(e.k1)&&isNum(e.k2);
@@ -572,7 +578,7 @@ function derive(e,cfg){
   return {tot:tot,h1:h1,h2:h2,hS:hS,hB:hB,hR:hR,
     rBig:(hS!=null&&hB!=null&&hB>=0.8)?hS/hB:null,
     rReg:(hS!=null&&hR!=null&&hR>=0.8)?hS/hR:null,
-    r12:(h1>0&&h2>0&&tot>=1)?h1/h2:null,
+    r12:(h1>0&&h2>0&&hS!=null&&hS>=0.5)?h1/h2:null,
     full:e.full!==false};
 }
 function trend(vals){
@@ -652,7 +658,8 @@ function assess(view){
 
   /* 가장 최근 기록의 단발성 이상 */
   if(le.alarm&&String(le.alarm).trim()){
-    push({status:'alert',title:'인버터 화면에 경고 문구가 있어요',text:'‘'+le.alarm+'’ ('+md(le.date)+'). 화면 사진을 업체에 보여 주세요.'});
+    if(isLowLight(le.alarm))push({status:'info',title:'인버터가 햇빛을 기다리는 표시예요',text:'‘'+le.alarm+'’ ('+md(le.date)+'). 패널 전압이 낮아 발전을 잠시 멈추고 기다릴 때 나오는 상태 표시로 보여요. 저녁이나 흐린 날에는 흔합니다. 해가 잘 드는 한낮에도 같은 표시가 계속되고 출력(Power)이 0이면 업체에 문의하세요.'},false);
+    else push({status:'alert',title:'인버터 화면에 경고 문구가 있어요',text:'‘'+le.alarm+'’ ('+md(le.date)+'). 화면 사진을 업체에 보여 주세요.'});
   }
   if(L.full&&L.h1!=null&&L.h2!=null){
     var mx=Math.max(L.h1,L.h2),mn=Math.min(L.h1,L.h2);
@@ -680,7 +687,7 @@ function assess(view){
     push({status:st2,title:st2==='ok'?'두 인버터가 평소처럼 균형을 이뤄요':low+' 쪽이 평소보다 약하게 나와요',
       text:'두 인버터의 발전량 비(1번 ÷ 2번)가 평소 '+f1(D.b,2)+'에서 최근 '+f1(D.c,2)+'로 바뀌었어요.'+(st2==='ok'?'':' 한쪽 패널 줄(스트링)이나 그늘 문제일 수 있습니다.')});
   }else{
-    push({status:'info',title:'인버터 균형: 기준을 쌓는 중',text:'두 인버터 숫자가 모두 있는 기록이 '+D.n+'개예요. 4개 이상 쌓이면 비교합니다.'},false);
+    push({status:'info',title:'인버터 균형: 기준을 쌓는 중',text:'두 인버터 숫자가 모두 있고 해가 어느 정도 든 날(발전시간 0.5시간 이상)의 기록이 '+D.n+'개예요. 4개 이상 쌓이면 비교합니다.'},false);
   }
 
   /* 계절 참고선 (업체 자료) */
@@ -1066,10 +1073,11 @@ var INV_PROMPT=['이 사진은 한국 태양광 인버터(또는 인버터 모�
  '- power_kw: 현재 출력. 표시 예: 현재출력, 출력, Power, Pac, P-AC, AC Power',
  '- total_kwh: 누적 발전량. 표시 예: 누적발전량, 총발전량, Total, E-Total, Total Energy, Lifetime',
  '단위 환산: Wh는 ÷1000 해서 kWh, MWh는 ×1000 해서 kWh, W는 ÷1000 해서 kW. 쉼표는 천 단위 구분이고 점은 소수점입니다. 7세그먼트 숫자의 1과 7, 0과 8, 5와 6을 특히 조심하세요.',
- '- alarm: 화면에 표시된 경고·오류·고장 문구나 코드(예: Fault, Error, Alarm, E04, F23, 계통 이상, 절연 저항)를 원문 그대로. Normal, Running, On-grid, 정상, 운전 중 같은 정상 상태 표시는 빼고, 없으면 null.',
+ '- status: 화면의 상태 표시줄 문구를 원문 그대로 (예: RUN, Normal, WAIT 290, DC-L UV, Standby). 없으면 null.',
+ '- alarm: 고장·오류 코드만 원문 그대로 (예: Fault, Error, E04, F23, 계통 이상, 절연 저항, Grid Fault). 정상 표시(Normal, Running, 정상)와, 햇빛이 약해 발전을 기다리는 표시(WAIT, Standby, Sleep, DC-L UV, PV Low, 저전압 대기)는 alarm에 넣지 말고 status에만 적으세요. 없으면 null.',
  '- seen: 화면에서 읽은 핵심 글자와 숫자를 한 줄로 그대로 옮겨 적기 (예: "금일 12.3kWh / 누적 45,678kWh / 출력 0.0kW").',
  '- note: 읽을 때 헷갈린 점 한 줄, 없으면 null.',
- '형식: {"today_kwh": 숫자 또는 null, "power_kw": 숫자 또는 null, "total_kwh": 숫자 또는 null, "alarm": 문자 또는 null, "seen": 문자, "note": 문자 또는 null}'].join('\n');
+ '형식: {"today_kwh": 숫자 또는 null, "power_kw": 숫자 또는 null, "total_kwh": 숫자 또는 null, "status": 문자 또는 null, "alarm": 문자 또는 null, "seen": 문자, "note": 문자 또는 null}'].join('\n');
 function toNum(v){if(typeof v==='number')return isFinite(v)?v:null;if(typeof v==='string')return num(v.replace(/[^\d.,\-]/g,''));return null}
 async function readInverter(n,files){
   files=files?Array.prototype.slice.call(files,0,3):(SHOTS[n]||[]);
@@ -1088,14 +1096,16 @@ async function readInverter(n,files){
     if(tk!=null){$('i'+n+'-k').value=tk;flash('i'+n+'-k');got++}
     if(pk!=null){$('i'+n+'-p').value=pk;flash('i'+n+'-p')}
     if(tt!=null){$('i'+n+'-t').value=tt;flash('i'+n+'-t')}
-    var al=r.alarm==null?'':String(r.alarm).trim();
+    var al=r.alarm==null?'':String(r.alarm).trim(),stx=r.status==null?'':String(r.status).trim();
+    if(al&&isLowLight(al)){stx=stx||al;al=''}
+    var stNote=stx&&!/^(null|none)$/i.test(stx)?(' 상태 표시: '+stx+(isLowLight(stx)?' (햇빛이 약해 발전을 기다리는 표시로 보여요)':'')+'.'):'';
     if(al&&!/^(null|none|없음|정상|normal)$/i.test(al)){
       var cur=$('alarm').value.trim(),add='인버터'+n+': '+al;
       if(cur.indexOf(add)<0){$('alarm').value=(cur?cur+' / ':'')+add;flash('alarm')}
       toast('인버터 '+n+' 화면에서 오류·경고 표시를 찾았어요: '+al,'bad');
     }
     var seen=r.seen?' 화면 글자: '+String(r.seen).slice(0,120):'';
-    if(got){setChip(n,'ok','읽음');say(msg,'읽었어요. 사진과 숫자가 같은지 꼭 확인해 주세요.'+seen+(r.note?' ('+r.note+')':''))}
+    if(got){setChip(n,'ok','읽음');say(msg,'읽었어요. 사진과 숫자가 같은지 꼭 확인해 주세요.'+stNote+seen+(r.note?' ('+r.note+')':''))}
     else{setChip(n,'fail','못 읽음');say(msg,'오늘 발전량을 찾지 못했어요. 화면을 더 가까이, 빛 반사 없이 다시 찍거나 직접 입력해 주세요.'+seen,true)}
   }catch(e){setChip(n,'fail','실패');say(msg,errCopy(e)+(e&&e.status?' ('+aiErrDetail(e)+')':''),true)}
   finally{$('i'+n+'-retry').disabled=false}
