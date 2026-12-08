@@ -1,5 +1,5 @@
-const CACHE = 'solar-app-v7';
-const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-180.png'];
+const CACHE = 'solar-app-v8';
+const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-v2.svg', 'icon-v2-192.png', 'icon-v2-512.png', 'icon-v2-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
