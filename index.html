@@ -185,9 +185,10 @@ td button.dl{min-height:34px;padding:2px 8px;font-size:.9375rem;border-color:tra
 @media (prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}}
 @media (max-width:360px){.m-val{font-size:1.4rem}}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top h1{margin:0}
-.seg{display:flex;gap:4px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:var(--shadow)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap}
+.top h1{margin:0;min-width:0;font-size:clamp(1.5rem,6.4vw,2rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.seg{flex:none;display:flex;gap:4px;padding:4px;background:var(--surface);border-radius:999px;box-shadow:var(--shadow)}
 .seg button{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:0;border-radius:999px;background:none;color:var(--muted);font-size:.9375rem;font-weight:500}
 .seg button svg{width:20px;height:20px}
 .seg button[aria-pressed="true"]{background:var(--tab-on);color:var(--accent-text);font-weight:700}
@@ -199,6 +200,63 @@ td button.dl{min-height:34px;padding:2px 8px;font-size:.9375rem;border-color:tra
   #chartArea.tabpane{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
   .tabbar{max-width:560px}
 }
+@media (max-width:520px){.seg button .lbl{display:none}.seg button{padding:6px 12px}}
+
+/* 사진 올리기 */
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.inv{gap:10px}
+.inv-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inv-head h3{margin:0;font-size:1.0625rem}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:700;padding:3px 11px;border-radius:99px;white-space:nowrap}
+.chip-idle{background:var(--bg);color:var(--muted)} .chip-wait{background:var(--info-bg);color:var(--info)}
+.chip-ok{background:var(--ok-bg);color:var(--ok)} .chip-fail{background:var(--bad-bg);color:var(--bad)}
+.spin{width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;display:inline-block;vertical-align:-2px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2.4s}}
+.shot{position:relative;display:grid;place-items:center;min-height:150px;border:2px dashed var(--line);border-radius:18px;background:var(--bg);cursor:pointer;overflow:hidden;color:var(--muted)}
+.shot:hover{border-color:var(--accent)}
+.shot:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.shot.has{border-style:solid;border-color:var(--line);background:#0B1220}
+.shot img{width:100%;max-height:280px;object-fit:contain;display:block}
+.shot-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px;text-align:center}
+.shot-empty svg{width:36px;height:36px;color:var(--accent-text);margin-bottom:2px}
+.shot-empty b{color:var(--ink);font-size:1rem}
+.shot-more{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:.8125rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.shot-act{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{min-height:40px;padding:6px 14px;font-size:.875rem}
+input.filled{border-color:var(--ok-solid);box-shadow:0 0 0 3px var(--ok-bg)}
+
+/* AI 연결 카드 */
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card-h h2{margin:0}
+.pill-on{font-size:.8125rem;font-weight:700;padding:3px 11px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.pill-on.on{background:var(--ok-bg);color:var(--ok)}
+.key-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.875rem;color:var(--muted)}
+.key-h .klink{margin-left:auto}
+.kbadge{font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--ok-bg);color:var(--ok);font-family:var(--num);letter-spacing:.01em}
+.klink{display:inline-flex;align-items:center;gap:5px;color:var(--accent-text);font-weight:700;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.klink svg{width:16px;height:16px}
+.ai-row{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.key-row{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+@media (max-width:520px){.key-row{grid-template-columns:1fr 1fr}.key-row input{grid-column:1/-1}}
+.ai-res{padding:12px 14px;border-radius:14px;font-size:.9375rem;line-height:1.5}
+.ai-res small{display:block;opacity:.85;margin-top:2px;font-size:.8125rem;overflow-wrap:anywhere}
+.ai-ok{background:var(--ok-bg);color:var(--ok)} .ai-fail{background:var(--bad-bg);color:var(--bad)}
+.ai-warn{background:var(--warn-bg);color:var(--warn)} .ai-wait,.ai-info{background:var(--info-bg);color:var(--info)}
+.flow{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:6px}
+.flow b{color:var(--accent-text)}
+
+/* 알림 · 창 */
+.toast{position:fixed;z-index:40;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));bottom:calc(100px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;background:var(--ink);color:var(--surface);padding:12px 16px;border-radius:14px;font-weight:500;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.t-ok{background:var(--ok-solid);color:#fff} .toast.t-bad{background:var(--bad-solid);color:#fff}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,22,38,.55);display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.modal .sheet{background:var(--surface);color:var(--ink);border-radius:24px;padding:28px 22px 20px;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:8px}
+.m-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:2rem;font-weight:800}
+.mi-ok{background:var(--ok-solid)} .mi-bad{background:var(--bad-solid)}
+.m-icon svg{width:34px;height:34px}
+.modal h2{margin:6px 0 0;font-size:1.25rem}
+.modal p{color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.modal button{width:100%}
 @media print{.tabbar{display:none}}
 </style>
 </head>
@@ -209,8 +267,8 @@ td button.dl{min-height:34px;padding:2px 8px;font-size:.9375rem;border-color:tra
   <header class="top">
     <h1 id="pageTitle">대시보드</h1>
     <div class="seg" role="group" aria-label="화면 밝기">
-      <button type="button" data-theme-btn="light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>주간</button>
-      <button type="button" data-theme-btn="dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>야간</button>
+      <button type="button" data-theme-btn="light" aria-label="주간 (밝은 화면)" title="주간 (밝은 화면)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">주간</span></button>
+      <button type="button" data-theme-btn="dark" aria-label="야간 (어두운 화면)" title="야간 (어두운 화면)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="lbl">야간</span></button>
     </div>
   </header>
 
@@ -314,14 +372,38 @@ td button.dl{min-height:34px;padding:2px 8px;font-size:.9375rem;border-color:tra
 
   <!-- 기준값 설정 -->
   <section class="tabpane" id="tab-setup" hidden>
+    <div class="card stack" id="aiCard">
+      <div class="card-h"><h2>AI 사진 읽기</h2><span class="pill-on" id="aiActive"></span></div>
+      <p class="small muted">인버터 사진에서 숫자를 읽어 줄 AI를 고르고, 그 서비스의 API 키를 넣은 뒤 <b>연결 테스트</b>를 눌러 주세요.</p>
+      <div class="row ai-row">
+        <label>AI 서비스 선택
+          <select id="aiProv">
+            <option value="gemini">Google Gemini</option>
+            <option value="claude">Anthropic Claude</option>
+            <option value="openai">OpenAI GPT</option>
+          </select>
+        </label>
+        <label>세부 모델 선택<select id="aiModel"></select></label>
+      </div>
+      <label>직접 모델 ID 입력 <span class="small">(선택 · 목록에 없는 최신 모델을 쓸 때)</span>
+        <input id="aiCustom" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비워 두면 위에서 고른 모델 사용 (예: gemini-4-pro, claude-opus-5-5)">
+      </label>
+      <div class="key-h"><span>API 키 입력</span><span class="kbadge" id="aiBadge" hidden></span>
+        <a class="klink" id="aiLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M15 8l2 2"/></svg><span id="aiLinkTxt">Gemini 키 발급 바로가기</span> ↗</a></div>
+      <div class="key-row">
+        <input id="aiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza… / AQ.… / sk-ant-… / sk-… 아무 키나 붙여 넣기" aria-label="API 키">
+        <button type="button" class="primary" id="aiTest">연결 테스트</button>
+        <button type="button" id="aiDel">키 삭제</button>
+      </div>
+      <div class="ai-res" id="aiRes" role="status" hidden></div>
+      <p class="small muted">키는 이 기기의 브라우저에만 저장되고, 구글 시트나 GitHub에는 올라가지 않아요. 휴대폰·컴퓨터마다 따로 넣습니다. 키가 없어도 숫자를 직접 입력하면 앱은 모두 쓸 수 있어요.</p>
+    </div>
+
     <div class="card stack" id="connCard">
-      <h2 style="margin:0">연결과 도구</h2>
+      <h2 style="margin:0">구글 시트 연결</h2>
       <p class="small" id="connState"></p>
       <label>교회 PIN <span class="small">(구글 시트 연결용)</span><input id="pinIn2" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="PIN 입력"></label>
       <div class="actions"><button type="button" id="pinSave2">PIN 저장</button><span class="msg" id="pinMsg2" role="status"></span></div>
-      <label>사진 읽기용 API 키 <span class="small">(선택)</span><input id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
-      <div class="actions"><button type="button" id="keySave">키 저장</button><button type="button" id="keyDel">키 지우기</button><span class="msg" id="keyMsg" role="status"></span></div>
-      <p class="small muted">키를 넣으면 인버터 사진에서 숫자를 자동으로 읽어요. 키는 이 기기의 브라우저에만 저장되고, 구글 시트나 GitHub에는 올라가지 않습니다. 키가 없어도 숫자를 직접 입력하면 모두 쓸 수 있어요.</p>
       <div class="actions"><button type="button" class="inst" id="instSetup">이 기기에 앱 설치</button></div>
     </div>
 
@@ -360,9 +442,29 @@ td button.dl{min-height:34px;padding:2px 8px;font-size:.9375rem;border-color:tra
       <p class="small muted">가짜 기록으로 앱이 어떻게 판정하는지 미리 볼 수 있어요. 저장되지 않습니다.</p>
       <div class="actions"><button type="button" id="demoBtn">예시 화면 보기</button></div>
     </div>
+    <div class="card stack" id="aboutCard">
+      <h2 style="margin:0">이 앱이 움직이는 방식</h2>
+      <ol class="flow">
+        <li><b>기록</b> · 인버터 사진과 카톡 숫자를 ‘기록’ 탭에 넣습니다.</li>
+        <li><b>사진 읽기</b> · 위에서 연결한 AI(Gemini·Claude·GPT)가 사진 속 숫자와 오류 문구를 읽어 칸을 채웁니다. 이 기기에 저장한 키로 그 회사에 바로 보냅니다.</li>
+        <li><b>저장</b> · 구글 시트(Apps Script)에 날짜별로 한 줄씩 쌓입니다. PIN으로 잠겨 있고, 휴대폰과 사무실 컴퓨터가 같은 기록을 봅니다.</li>
+        <li><b>판정</b> · 같은 날 교회 메인 발전소와 비교한 비율, 두 인버터의 균형, 화면의 오류 문구로 정상·주의·점검을 가늠합니다. 계산은 앱 안에서 합니다.</li>
+      </ol>
+      <p class="small muted" id="verLine">버전 2.0 · 2026-12-08</p>
+    </div>
   </section>
 
   <footer class="small muted" id="foot"></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-icon" id="mIcon" aria-hidden="true"></div>
+    <h2 id="mTitle"></h2>
+    <p id="mBody"></p>
+    <button type="button" class="primary" id="mOk">확인</button>
+  </div>
 </div>
 
 <nav class="tabbar" aria-label="화면 이동">
@@ -790,15 +892,37 @@ function renderHistory(){
 }
 
 /* ---------- 폼 ---------- */
+var CAM_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 function invHTML(n){
-  return '<div class="inv-top"><h3 style="margin:0">인버터 '+n+' 화면</h3></div>'+
-   '<div class="inv-top"><img class="thumb" id="i'+n+'-img" alt="인버터 '+n+' 사진 미리보기" hidden><label class="file">사진 올리기<input type="file" accept="image/*" id="i'+n+'-file"></label></div>'+
-   '<div class="msg" id="i'+n+'-msg"></div>'+
-   '<div class="row three"><label>오늘 발전량 kWh<input type="number" inputmode="decimal" step="0.1" id="i'+n+'-k"></label>'+
-   '<label>현재 출력 kW<input type="number" inputmode="decimal" step="0.01" id="i'+n+'-p"></label>'+
-   '<label>누적 kWh<input type="number" inputmode="decimal" step="1" id="i'+n+'-t"></label></div>'+
+  var i='i'+n;
+  return '<div class="inv-head"><h3>인버터 '+n+'</h3><span class="chip chip-idle" id="'+i+'-chip">사진 없음</span></div>'+
+   '<label class="shot" id="'+i+'-shot"><input class="vh" type="file" accept="image/*" multiple id="'+i+'-file" aria-label="인버터 '+n+' 화면 사진 찍기·올리기">'+
+     '<img id="'+i+'-img" alt="인버터 '+n+' 화면 사진" hidden><span class="shot-more" id="'+i+'-more" hidden></span>'+
+     '<span class="shot-empty" id="'+i+'-empty">'+CAM_SVG+'<b>사진 찍기 · 올리기</b><small>화면 전체가 반사 없이 또렷하게 보이게 찍어 주세요. 화면이 나뉘어 있으면 3장까지 함께 올릴 수 있어요.</small></span></label>'+
+   '<div class="shot-act"><button type="button" class="btn-sm" id="'+i+'-retry" hidden>다시 읽기</button></div>'+
+   '<div class="msg" id="'+i+'-msg" role="status"></div>'+
+   '<div class="row three"><label>오늘 발전량 kWh<input type="number" inputmode="decimal" step="0.1" id="'+i+'-k"></label>'+
+   '<label>현재 출력 kW<input type="number" inputmode="decimal" step="0.01" id="'+i+'-p"></label>'+
+   '<label>누적 kWh<input type="number" inputmode="decimal" step="1" id="'+i+'-t"></label></div>'+
    '<p class="small muted">‘오늘 발전량’만 필수예요. 나머지는 있으면 적어 두세요.</p>';
 }
+var SHOTS={};
+function setChip(n,state,text){var c=$('i'+n+'-chip');c.className='chip chip-'+state;c.innerHTML=(state==='wait'?'<i class="spin" aria-hidden="true"></i>':'')+esc(text)}
+function resetShot(n){
+  var i='i'+n,img=$(i+'-img');SHOTS[n]=null;
+  try{if(img.dataset.url)URL.revokeObjectURL(img.dataset.url)}catch(e){}
+  img.removeAttribute('src');img.dataset.url='';img.hidden=true;
+  $(i+'-empty').hidden=false;$(i+'-more').hidden=true;$(i+'-shot').classList.remove('has');
+  $(i+'-retry').hidden=true;$(i+'-file').value='';setChip(n,'idle','사진 없음');
+}
+function showShot(n,files){
+  var i='i'+n,img=$(i+'-img');
+  try{if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(files[0]);img.dataset.url=u;img.src=u;img.hidden=false}catch(e){}
+  $(i+'-empty').hidden=true;$(i+'-shot').classList.add('has');
+  $(i+'-more').hidden=files.length<2;$(i+'-more').textContent='사진 '+files.length+'장';
+  $(i+'-retry').hidden=false;
+}
+function flash(id){var el=$(id);el.classList.add('filled');setTimeout(function(){el.classList.remove('filled')},2600)}
 function fillForm(e){
   e=e||{};
   $('f-full').value=e.full===false?'part':'full';
@@ -807,7 +931,7 @@ function fillForm(e){
   $('reg-h').value=e.regH==null?'':e.regH;$('big-h').value=e.bigH==null?'':e.bigH;
   $('big-cap').value=e.bigCap==null?'':e.bigCap;$('big-kwh').value=e.bigKwh==null?'':e.bigKwh;
   $('kakao').value='';$('kakao-msg').textContent='';$('save-msg').textContent='';$('save-msg').className='msg';
-  [1,2].forEach(function(n){$('i'+n+'-msg').textContent='';$('i'+n+'-img').hidden=true;$('i'+n+'-file').value=''});
+  [1,2].forEach(function(n){$('i'+n+'-msg').textContent='';resetShot(n)});
   $('del').hidden=!(e.date&&S.days[e.date]);
 }
 function collect(){
@@ -830,7 +954,7 @@ async function saveEntry(){
   var both=!(e.k1==null||e.k2==null);
   say('save-msg',(both?'':'인버터 한쪽 숫자가 비어 있어요. 판정에는 두 대 모두 필요합니다. ')+T[r],!both);
   $('del').hidden=false;renderAll();
-  if(both)go('home');
+  if(both){toast(T[r],r==='ok'?'ok':'');go('home')}
 }
 async function delEntry(){
   var d=$('f-date').value;if(!d||!S.days[d])return;
@@ -839,54 +963,225 @@ async function delEntry(){
   fillForm(null);say('save-msg',md(d)+' 기록을 지웠어요.');renderAll();
 }
 
-/* ---------- 사진·카톡 읽기 (Claude, 이 기기의 API 키 사용) ---------- */
-var ERR={no_key:'사진 자동 읽기는 설정에서 API 키를 넣으면 쓸 수 있어요. 숫자를 직접 입력해 주세요.',bad_key:'API 키가 맞지 않아요. 설정에서 다시 넣어 주세요.',
-  rate_limited:'잠시 후 다시 시도해 주세요.',image_rejected:'이 사진은 읽을 수 없어요. 다른 사진을 골라 주세요.',invalid_json:'숫자를 찾지 못했어요. 직접 입력해 주세요.',network:'인터넷 연결을 확인해 주세요.'};
-var errCopy=function(e){return ERR[e&&e.code]||'읽는 중 문제가 생겼어요. 숫자를 직접 입력해 주세요.'};
+/* ---------- AI 사진 읽기: Gemini · Claude · GPT (이 기기에 저장한 키로 그 회사에 바로 연결) ---------- */
+var AI_PROV={
+  gemini:{name:'Google Gemini',short:'Gemini',key:'gemini_key',url:'https://aistudio.google.com/apikey',
+    models:[['gemini-4-hydrogen','Gemini 4 Hydrogen'],['gemini-4-pro','Gemini 4 Pro']]},
+  claude:{name:'Anthropic Claude',short:'Claude',key:'anthropic_key',url:'https://console.anthropic.com/settings/keys',
+    models:[['claude-sonnet-5-5','Claude Sonnet 5.5 (추천)'],['claude-opus-5-5','Claude Opus 5.5 (가장 정확)'],['claude-haiku-5-5','Claude Haiku 5.5 (빠르고 저렴)']]},
+  openai:{name:'OpenAI GPT',short:'GPT',key:'openai_key',url:'https://platform.openai.com/api-keys',
+    models:[['gpt-6.2-astra','GPT 6.2 Astra']]}
+};
+function aiModels(p){var l=null;try{l=JSON.parse(store.get('ai_models_'+p)||'null')}catch(e){}return (l&&l.length)?l:AI_PROV[p].models}
+var AI={
+  provider:function(){var v=store.get('ai_provider');if(AI_PROV[v])return v;
+    return store.get('gemini_key')?'gemini':store.get('anthropic_key')?'claude':store.get('openai_key')?'openai':'gemini'},
+  keyOf:function(p){return store.get(AI_PROV[p].key)},
+  model:function(p){var c=(store.get('ai_custom_'+p)||'').trim();if(c)return c.replace(/^models\//,'');
+    return store.get('ai_model_'+p)||(p==='claude'?MODEL:aiModels(p)[0][0])},
+  ready:function(){return !!AI.keyOf(AI.provider())}
+};
+function detectProv(k){if(/^sk-ant-/.test(k))return 'claude';if(/^(AIza|AQ\.)/.test(k))return 'gemini';if(/^sk-/.test(k))return 'openai';return null}
+function maskKey(k){return k.length>12?k.slice(0,6)+'••••••'+k.slice(-4):'••••••'}
 function fileToImage(file){return new Promise(function(res,rej){
   var url=URL.createObjectURL(file),im=new Image();
   im.onload=function(){
-    var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');
+    var w=im.naturalWidth,h=im.naturalHeight,s=Math.min(1,2048/Math.max(w,h)),c=document.createElement('canvas');
     c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    URL.revokeObjectURL(url);res({media:'image/jpeg',b64:c.toDataURL('image/jpeg',0.88).split(',')[1]});
+    URL.revokeObjectURL(url);res({media:'image/jpeg',b64:c.toDataURL('image/jpeg',0.9).split(',')[1]});
   };
   im.onerror=function(){URL.revokeObjectURL(url);rej({code:'image_rejected'})};
   im.src=url;
 })}
-async function claudeJson(prompt,images){
-  var key=store.get('anthropic_key');
-  if(!key)throw {code:'no_key'};
-  var content=(images||[]).map(function(i){return {type:'image',source:{type:'base64',media_type:i.media,data:i.b64}}}).concat([{type:'text',text:prompt}]);
-  var res;
+async function aiCall(p,key,model,prompt,images){
+  var res,j=null;
+  images=images||[];
   try{
-    res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
-      headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:MODEL,max_tokens:600,messages:[{role:'user',content:content}]})});
+    if(p==='gemini'){
+      var parts=images.map(function(i){return {inline_data:{mime_type:i.media,data:i.b64}}}).concat([{text:prompt}]);
+      res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',
+        headers:{'content-type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{temperature:0,responseMimeType:'application/json'}})});
+    }else if(p==='openai'){
+      var oc=[{type:'text',text:prompt}].concat(images.map(function(i){return {type:'image_url',image_url:{url:'data:'+i.media+';base64,'+i.b64,detail:'high'}}}));
+      res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',
+        headers:{'content-type':'application/json','authorization':'Bearer '+key},
+        body:JSON.stringify({model:model,messages:[{role:'user',content:oc}],response_format:{type:'json_object'}})});
+    }else{
+      var cc=images.map(function(i){return {type:'image',source:{type:'base64',media_type:i.media,data:i.b64}}}).concat([{type:'text',text:prompt}]);
+      res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+        headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:model,max_tokens:800,messages:[{role:'user',content:cc}]})});
+    }
   }catch(e){throw {code:'network'}}
-  if(!res.ok)throw {code:res.status===401?'bad_key':res.status===429?'rate_limited':'http'};
-  var j=await res.json(),t=(j.content||[]).map(function(c){return c.text||''}).join('');
-  var m=t.match(/\{[\s\S]*\}/);if(!m)throw {code:'invalid_json'};
-  try{return JSON.parse(m[0])}catch(e){throw {code:'invalid_json'}}
+  try{j=await res.json()}catch(e){}
+  if(!res.ok){
+    var m=String((j&&j.error&&(j.error.message||j.error.type))||'');
+    var code='http',st=res.status;
+    if(st===401||st===403||(st===400&&/api[ _-]?key|invalid.{0,20}key|permission/i.test(m)))code='bad_key';
+    else if(st===404||(st===400&&/model/i.test(m)))code='no_model';
+    else if(st===429)code='rate_limited';
+    else if(st>=500)code='busy';
+    throw {code:code,status:st,detail:m.slice(0,160)};
+  }
+  var t='';
+  if(p==='gemini'){
+    var cd=j&&j.candidates&&j.candidates[0];
+    t=cd&&cd.content&&cd.content.parts?cd.content.parts.map(function(x){return x.text||''}).join(''):'';
+    if(!t&&j&&j.promptFeedback&&j.promptFeedback.blockReason)throw {code:'refused'};
+  }else if(p==='openai'){t=(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||''}
+  else t=((j&&j.content)||[]).map(function(c){return c.text||''}).join('');
+  return t;
 }
-var INV_PROMPT='이 사진은 태양광 인버터의 화면(또는 모니터링 장치 화면)입니다. 화면에 실제로 보이는 값만 읽으세요. 추측하지 말고, 보이지 않거나 읽기 어려우면 null로 두세요. 단위가 Wh/MWh면 kWh로, W면 kW로 환산하세요. JSON 객체 하나로만 답하세요: {"today_kwh": 오늘(금일, Today) 발전량 kWh 숫자 또는 null, "power_kw": 현재 출력 kW 숫자 또는 null, "total_kwh": 누적(Total) 발전량 kWh 숫자 또는 null, "alarm": 화면에 표시된 경고·오류·고장 문구나 코드를 원문 그대로(정상/Normal/Running 같은 정상 상태 표시는 제외, 없으면 null), "note": 읽을 때 헷갈린 점 한 줄 또는 null}';
-async function readInverter(n,file){
-  var msg='i'+n+'-msg',img=$('i'+n+'-img');
-  try{if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);var u=URL.createObjectURL(file);img.dataset.url=u;img.src=u;img.hidden=false}catch(e){}
-  if(!store.get('anthropic_key')){say(msg,'사진 자동 읽기는 설정에서 API 키를 넣으면 쓸 수 있어요. 사진을 보며 숫자를 직접 입력해 주세요.',true);return}
-  say(msg,'사진에서 숫자를 읽는 중이에요…');
+function parseJson(t){var m=String(t||'').match(/\{[\s\S]*\}/);if(!m)throw {code:'invalid_json'};try{return JSON.parse(m[0])}catch(e){throw {code:'invalid_json'}}}
+async function aiJson(prompt,images){var p=AI.provider(),k=AI.keyOf(p);if(!k)throw {code:'no_key'};return parseJson(await aiCall(p,k,AI.model(p),prompt,images))}
+async function aiListModels(p,key){
+  var res,j;
+  if(p==='gemini'){
+    res=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':key}});j=await res.json();if(!res.ok)throw {code:'http'};
+    return (j.models||[]).filter(function(m){return (m.supportedGenerationMethods||[]).indexOf('generateContent')>=0&&/gemini/i.test(m.name||'')&&!/embed|tts|image-generation|native-audio|live/i.test(m.name||'')})
+      .map(function(m){return [String(m.name).replace(/^models\//,''),m.displayName||m.name]})
+      .sort(function(a,b){return b[0].localeCompare(a[0],'en',{numeric:true})});
+  }
+  if(p==='openai'){
+    res=await fetch('https://api.openai.com/v1/models',{headers:{authorization:'Bearer '+key}});j=await res.json();if(!res.ok)throw {code:'http'};
+    return (j.data||[]).map(function(m){return m.id}).filter(function(id){return /^(gpt-|o\d|chatgpt-)/.test(id)&&!/audio|realtime|tts|transcribe|search|image|embed|instruct/i.test(id)})
+      .sort(function(a,b){return b.localeCompare(a,'en',{numeric:true})}).map(function(id){return [id,id]});
+  }
+  res=await fetch('https://api.anthropic.com/v1/models?limit=100',{headers:{'x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'}});j=await res.json();if(!res.ok)throw {code:'http'};
+  return (j.data||[]).map(function(m){return [m.id,m.display_name||m.id]});
+}
+var AI_ERR={no_key:'API 키가 없어요. 설정 → AI 사진 읽기에서 키를 넣어 주세요.',bad_key:'API 키가 맞지 않거나, 이 키로 쓸 권한이 없어요. 키를 다시 확인해 주세요.',
+  no_model:'모델 이름을 찾지 못했어요. 세부 모델을 다른 것으로 골라 보세요.',rate_limited:'사용 한도에 걸렸어요. 잠시 뒤 다시 하거나, 그 서비스의 결제·한도 설정을 확인해 주세요.',
+  busy:'AI 서비스가 지금 바빠요. 잠시 뒤 다시 해 주세요.',network:'인터넷 연결을 확인해 주세요.',invalid_json:'AI 답을 알아보지 못했어요. 다른 모델을 골라 보세요.',
+  refused:'AI가 이 사진을 거절했어요. 다른 사진으로 해 보세요.',image_rejected:'이 사진 파일을 열 수 없어요. 다른 사진을 골라 주세요.'};
+function aiErrText(e){var t=AI_ERR[e&&e.code]||'알 수 없는 문제가 생겼어요.';return t}
+function aiErrDetail(e){return e&&e.status?('서버 응답 '+e.status+(e.detail?' · '+e.detail:'')):''}
+var errCopy=function(e){return aiErrText(e)+' 숫자를 직접 입력해 주세요.'};
+
+var INV_PROMPT=['이 사진은 한국 태양광 인버터(또는 인버터 모니터링 장치)의 화면입니다. 사진이 여러 장이면 같은 인버터의 다른 화면입니다.',
+ '화면에 실제로 보이는 값만 읽어 JSON 객체 하나로만 답하세요. 추측하지 말고, 안 보이거나 확실하지 않으면 null로 두세요.',
+ '찾을 값:',
+ '- today_kwh: 오늘 발전량. 표시 예: 금일발전량, 일발전량, 오늘, Today, E-Today, E-Day, Daily Energy, Today Energy',
+ '- power_kw: 현재 출력. 표시 예: 현재출력, 출력, Power, Pac, P-AC, AC Power',
+ '- total_kwh: 누적 발전량. 표시 예: 누적발전량, 총발전량, Total, E-Total, Total Energy, Lifetime',
+ '단위 환산: Wh는 ÷1000 해서 kWh, MWh는 ×1000 해서 kWh, W는 ÷1000 해서 kW. 쉼표는 천 단위 구분이고 점은 소수점입니다. 7세그먼트 숫자의 1과 7, 0과 8, 5와 6을 특히 조심하세요.',
+ '- alarm: 화면에 표시된 경고·오류·고장 문구나 코드(예: Fault, Error, Alarm, E04, F23, 계통 이상, 절연 저항)를 원문 그대로. Normal, Running, On-grid, 정상, 운전 중 같은 정상 상태 표시는 빼고, 없으면 null.',
+ '- seen: 화면에서 읽은 핵심 글자와 숫자를 한 줄로 그대로 옮겨 적기 (예: "금일 12.3kWh / 누적 45,678kWh / 출력 0.0kW").',
+ '- note: 읽을 때 헷갈린 점 한 줄, 없으면 null.',
+ '형식: {"today_kwh": 숫자 또는 null, "power_kw": 숫자 또는 null, "total_kwh": 숫자 또는 null, "alarm": 문자 또는 null, "seen": 문자, "note": 문자 또는 null}'].join('\n');
+function toNum(v){if(typeof v==='number')return isFinite(v)?v:null;if(typeof v==='string')return num(v.replace(/[^\d.,\-]/g,''));return null}
+async function readInverter(n,files){
+  files=files?Array.prototype.slice.call(files,0,3):(SHOTS[n]||[]);
+  if(!files.length)return;
+  SHOTS[n]=files;showShot(n,files);
+  var msg='i'+n+'-msg';
+  if(!AI.ready()){setChip(n,'idle','직접 입력');say(msg,'사진 자동 읽기는 설정 → AI 사진 읽기에서 키를 연결하면 쓸 수 있어요. 사진을 보며 숫자를 직접 입력해 주세요.',true);return}
+  var p=AI.provider();
+  setChip(n,'wait','읽는 중');say(msg,AI_PROV[p].short+' ('+AI.model(p)+')로 사진을 읽는 중이에요…');
+  $('i'+n+'-retry').disabled=true;
   try{
-    var im=await fileToImage(file);
-    var r=await claudeJson(INV_PROMPT,[im]);
+    var ims=[];for(var i=0;i<files.length;i++)ims.push(await fileToImage(files[i]));
+    var r=await aiJson(INV_PROMPT,ims);
     if(!r||typeof r!=='object')throw {code:'invalid_json'};
-    var got=[];
-    if(isNum(r.today_kwh)){$('i'+n+'-k').value=r.today_kwh;got.push('오늘 발전량')}
-    if(isNum(r.power_kw)){$('i'+n+'-p').value=r.power_kw}
-    if(isNum(r.total_kwh)){$('i'+n+'-t').value=r.total_kwh}
-    if(r.alarm&&String(r.alarm).trim()&&!/^(null|none|없음)$/i.test(String(r.alarm).trim())){
-      var cur=$('alarm').value.trim();$('alarm').value=(cur?cur+' / ':'')+'인버터'+n+': '+String(r.alarm).trim()}
-    say(msg,(got.length?'읽었어요. 사진과 숫자가 같은지 꼭 확인해 주세요.':'숫자를 찾지 못했어요. 직접 입력해 주세요.')+(r.note?' ('+r.note+')':''),!got.length);
-  }catch(e){say(msg,errCopy(e),true)}
+    var tk=toNum(r.today_kwh),pk=toNum(r.power_kw),tt=toNum(r.total_kwh),got=0;
+    if(tk!=null){$('i'+n+'-k').value=tk;flash('i'+n+'-k');got++}
+    if(pk!=null){$('i'+n+'-p').value=pk;flash('i'+n+'-p')}
+    if(tt!=null){$('i'+n+'-t').value=tt;flash('i'+n+'-t')}
+    var al=r.alarm==null?'':String(r.alarm).trim();
+    if(al&&!/^(null|none|없음|정상|normal)$/i.test(al)){
+      var cur=$('alarm').value.trim(),add='인버터'+n+': '+al;
+      if(cur.indexOf(add)<0){$('alarm').value=(cur?cur+' / ':'')+add;flash('alarm')}
+      toast('인버터 '+n+' 화면에서 오류·경고 표시를 찾았어요: '+al,'bad');
+    }
+    var seen=r.seen?' 화면 글자: '+String(r.seen).slice(0,120):'';
+    if(got){setChip(n,'ok','읽음');say(msg,'읽었어요. 사진과 숫자가 같은지 꼭 확인해 주세요.'+seen+(r.note?' ('+r.note+')':''))}
+    else{setChip(n,'fail','못 읽음');say(msg,'오늘 발전량을 찾지 못했어요. 화면을 더 가까이, 빛 반사 없이 다시 찍거나 직접 입력해 주세요.'+seen,true)}
+  }catch(e){setChip(n,'fail','실패');say(msg,errCopy(e)+(e&&e.status?' ('+aiErrDetail(e)+')':''),true)}
+  finally{$('i'+n+'-retry').disabled=false}
 }
+
+/* ---------- AI 연결 화면 ---------- */
+var CHECK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var toastT;
+function toast(t,kind){var el=$('toast');el.textContent=t;el.className='toast'+(kind?' t-'+kind:'');el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true},3600)}
+function openModal(o){$('mTitle').textContent=o.title;$('mBody').textContent=o.body;$('mIcon').className='m-icon '+(o.ok?'mi-ok':'mi-bad');$('mIcon').innerHTML=o.ok?CHECK_SVG:'!';$('modal').hidden=false;setTimeout(function(){$('mOk').focus()},30)}
+function closeModal(){$('modal').hidden=true}
+function aiResult(kind,t,sub){var el=$('aiRes');el.hidden=false;el.className='ai-res ai-'+kind;el.innerHTML=(kind==='wait'?'<i class="spin" aria-hidden="true"></i> ':'')+esc(t)+(sub?'<small>'+esc(sub)+'</small>':'')}
+function renderModelSelect(p){
+  var list=aiModels(p).slice(),cur=store.get('ai_model_'+p)||(p==='claude'?MODEL:list[0][0]);
+  if(!store.get('ai_model_'+p))store.set('ai_model_'+p,cur);
+  if(!list.some(function(m){return m[0]===cur}))list.unshift([cur,cur]);
+  $('aiModel').innerHTML=list.map(function(m){return '<option value="'+esc(m[0])+'">'+esc(m[1]&&m[1]!==m[0]?m[1]+' ('+m[0]+')':m[0])+'</option>'}).join('');
+  $('aiModel').value=cur;$('aiCustom').value=store.get('ai_custom_'+p);
+}
+function renderAiCard(){
+  var p=$('aiProv').value,P=AI_PROV[p],key=AI.keyOf(p);
+  $('aiBadge').hidden=!key;if(key)$('aiBadge').textContent=P.short+' 저장됨 ('+maskKey(key)+')';
+  $('aiLink').href=P.url;$('aiLinkTxt').textContent=P.short+' 키 발급 바로가기';
+  $('aiDel').disabled=!key;
+  var a=AI.provider(),on=AI.ready();
+  $('aiActive').textContent=on?'사용 중 · '+AI_PROV[a].short:'연결 안 됨';$('aiActive').className='pill-on'+(on?' on':'');
+}
+function showLastOk(){
+  var p=$('aiProv').value,o=null;try{o=JSON.parse(store.get('ai_ok_'+p)||'null')}catch(e){}
+  if(o&&o.model===AI.model(p)&&AI.keyOf(p)){var d=new Date(o.at);aiResult('ok','✓ 연결 성공 ('+o.model+'): 사진 읽기가 정상 작동 중입니다.','마지막 확인 '+(d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+pad(d.getMinutes()))}
+  else if(AI.keyOf(p))aiResult('info','키가 저장되어 있어요. 연결 테스트를 눌러 이 모델로 사진을 읽을 수 있는지 확인해 주세요.');
+  else $('aiRes').hidden=true;
+}
+function testImage(){
+  var c=document.createElement('canvas');c.width=520;c.height=220;var g=c.getContext('2d');
+  g.fillStyle='#16302A';g.fillRect(0,0,520,220);g.fillStyle='#A7F3C0';g.font='bold 36px monospace';
+  g.fillText('E-Today   12.7 kWh',28,88);g.fillText('E-Total   3456 kWh',28,160);
+  return {media:'image/jpeg',b64:c.toDataURL('image/jpeg',0.92).split(',')[1]};
+}
+var TEST_PROMPT='이 그림은 인버터 화면을 흉내 낸 시험 그림입니다. 그림에 보이는 두 숫자를 읽어 JSON 객체 하나로만 답하세요: {"today": E-Today 숫자, "total": E-Total 숫자}';
+async function aiTest(){
+  var p=$('aiProv').value,typed=$('aiKey').value.trim(),btn=$('aiTest');
+  if(typed){
+    var d=detectProv(typed);
+    if(d&&d!==p){p=d;$('aiProv').value=p;renderModelSelect(p)}
+    store.set(AI_PROV[p].key,typed);$('aiKey').value='';
+  }
+  var key=AI.keyOf(p);
+  store.set('ai_provider',p);renderAiCard();
+  if(!key){aiResult('fail','먼저 '+AI_PROV[p].short+' API 키를 넣어 주세요.','오른쪽 위 ‘키 발급 바로가기’에서 키를 만들 수 있어요.');$('aiKey').focus();return}
+  var model=AI.model(p);
+  btn.disabled=true;btn.textContent='확인 중…';
+  aiResult('wait','연결을 확인하는 중이에요… ('+model+')');
+  try{
+    var r=parseJson(await aiCall(p,key,model,TEST_PROMPT,[testImage()]));
+    var a=toNum(r.today),b=toNum(r.total);
+    if(a!=null&&b!=null&&Math.abs(a-12.7)<0.051&&Math.abs(b-3456)<0.6){
+      store.set('ai_ok_'+p,JSON.stringify({model:model,at:Date.now()}));
+      aiResult('ok','✓ 연결 성공 ('+model+'): 사진 읽기가 정상 작동 중입니다.','시험 그림의 숫자 12.7과 3456을 정확히 읽었어요.');
+      openModal({ok:true,title:'연결되었습니다',body:AI_PROV[p].name+' · '+model+' 로 인버터 사진을 읽습니다.'});
+    }else{
+      store.del('ai_ok_'+p);
+      aiResult('warn','연결은 됐지만 시험 숫자를 잘못 읽었어요.','읽은 값: '+(r.today==null?'없음':r.today)+', '+(r.total==null?'없음':r.total)+' · 정답 12.7, 3456. 사진을 더 잘 읽는 모델을 골라 보세요.');
+    }
+    aiListModels(p,key).then(function(list){if(list&&list.length){store.set('ai_models_'+p,JSON.stringify(list));if($('aiProv').value===p)renderModelSelect(p)}}).catch(function(){});
+  }catch(e){
+    store.del('ai_ok_'+p);
+    aiResult('fail','✕ 연결 실패: '+aiErrText(e),aiErrDetail(e));
+  }finally{btn.disabled=false;btn.textContent='연결 테스트';renderAiCard()}
+}
+function initAiCard(){
+  var p=AI.provider();$('aiProv').value=p;renderModelSelect(p);renderAiCard();showLastOk();
+  $('aiProv').onchange=function(){var q=this.value;store.set('ai_provider',q);renderModelSelect(q);renderAiCard();showLastOk()};
+  var changed=function(){renderAiCard();showLastOk()};
+  $('aiModel').onchange=function(){store.set('ai_model_'+$('aiProv').value,this.value);changed()};
+  $('aiCustom').onchange=function(){store.set('ai_custom_'+$('aiProv').value,this.value.trim());changed()};
+  $('aiKey').oninput=function(){var d=detectProv(this.value.trim());
+    if(d&&d!==$('aiProv').value){$('aiProv').value=d;store.set('ai_provider',d);renderModelSelect(d);renderAiCard();aiResult('info',AI_PROV[d].short+' 키로 보여서 AI 서비스를 '+AI_PROV[d].name+'(으)로 바꿨어요.')}};
+  $('aiKey').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();aiTest()}};
+  $('aiTest').onclick=aiTest;
+  $('aiDel').onclick=function(){var q=$('aiProv').value;store.del(AI_PROV[q].key);store.del('ai_ok_'+q);renderAiCard();$('aiRes').hidden=true;toast(AI_PROV[q].short+' 키를 이 기기에서 지웠어요.')};
+  $('mOk').onclick=closeModal;
+  $('modal').onclick=function(e){if(e.target===this)closeModal()};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('modal').hidden)closeModal()});
+}
+
 var KAKAO_PROMPT='다음은 태양광 발전 모니터링 서비스가 카카오톡으로 보낸 하루 발전 알림입니다. 아래 값을 찾아 JSON 객체 하나로만 답하세요. 없는 값은 null. 숫자만 넣고 단위는 빼세요. {"region_hours": 지역 평균 발전시간(시간), "big_hours": 이 발전소(교회 큰 발전소)의 발전시간(시간), "big_capacity_kw": 이 발전소의 총 설비용량(kW), "big_kwh": 이 발전소의 하루 총 발전량(kWh)}. 지역 평균과 이 발전소의 값을 서로 바꾸지 마세요.\n\n---\n';
 /* 헤빛온 알림톡 형식: 날짜, 총 설비용량, 총 발전량, 발전시간, 지역평균 */
 function parseKakao(t){
@@ -909,10 +1204,10 @@ async function readKakao(){
     say('kakao-msg',(p.date?md(p.date)+' 기록으로 ':'')+'찾았어요. 카톡 내용과 같은지 확인해 주세요.');
     return;
   }
-  if(!store.get('anthropic_key')){say('kakao-msg','숫자를 찾지 못했어요. 아래 칸에 직접 입력해 주세요.',true);return}
+  if(!AI.ready()){say('kakao-msg','숫자를 찾지 못했어요. 아래 칸에 직접 입력해 주세요.',true);return}
   say('kakao-msg','숫자를 찾는 중이에요…');
   try{
-    var r=await claudeJson(KAKAO_PROMPT+t.slice(0,4000),[]);
+    var r=await aiJson(KAKAO_PROMPT+t.slice(0,4000),[]);
     var any=false;
     if(isNum(r.region_hours)){$('reg-h').value=r.region_hours;any=true}
     if(isNum(r.big_hours)){$('big-h').value=r.big_hours;any=true}
@@ -988,16 +1283,14 @@ fillForm(S.days[$('f-date').value]);fillCfg();
 $('f-date').onchange=function(){fillForm(S.days[$('f-date').value])};
 $('save').onclick=saveEntry;$('del').onclick=delEntry;$('saveCfg').onclick=saveCfg;
 $('readKakao').onclick=readKakao;$('exitDemo').onclick=endDemo;
-[1,2].forEach(function(n){$('i'+n+'-file').onchange=function(ev){var f=ev.target.files&&ev.target.files[0];if(f)readInverter(n,f)}});
+[1,2].forEach(function(n){$('i'+n+'-file').onchange=function(ev){var f=ev.target.files;if(f&&f.length)readInverter(n,f)};$('i'+n+'-retry').onclick=function(){readInverter(n,null)}});
 renderAll();
 (function(){var h=location.hash.slice(1);show(TABS.indexOf(h)>=0?h:'home')})();
 
 /* ---------- 연결 · 설치 ---------- */
 $('pinOk').onclick=function(){var v=$('pinIn').value.trim();if(!v)return;store.set('solar_pin',v);$('pinIn').value='';$('pinMsg').textContent='확인하는 중…';syncAll()};
 $('pinSave2').onclick=function(){var v=$('pinIn2').value.trim();if(!v){say('pinMsg2','PIN을 입력해 주세요.',true);return}store.set('solar_pin',v);$('pinIn2').value='';say('pinMsg2','저장했어요. 시트와 연결하는 중…');syncAll().then(function(){say('pinMsg2',S.mode==='sheet'?'연결됐어요.':'연결하지 못했어요. PIN이나 인터넷을 확인해 주세요.',S.mode!=='sheet')})};
-$('keySave').onclick=function(){var v=$('keyIn').value.trim();if(!v){say('keyMsg','키를 입력해 주세요.',true);return}store.set('anthropic_key',v);$('keyIn').value='';say('keyMsg','이 기기에 저장했어요.')};
-$('keyDel').onclick=function(){store.del('anthropic_key');say('keyMsg','이 기기에서 키를 지웠어요.')};
-if(store.get('anthropic_key'))$('keyMsg').textContent='이 기기에 키가 저장되어 있어요.';
+initAiCard();
 
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
